@@ -106,3 +106,15 @@ export async function current(_req,res) {
   return res.status(200).json({user:res.req.user});
   
 }
+
+export async function logout(_req,res) {
+  try {
+    res.clearCookie(ENV.COOKIE_NAME,getAuthCookieOptions());
+    return res.status(200).json({message:"Çıkış yapıldı"});
+  } catch (err) {
+    return res
+    .status(500)
+    .json({message:"Çıkış sırasında beklenmeyen bir hata oluştu"});
+  }
+  
+}
